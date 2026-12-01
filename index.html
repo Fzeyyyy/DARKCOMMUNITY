@@ -297,6 +297,71 @@ footer strong {
   }
 }
 
+  /* CHRISTMAS TITLE */
+.christmas-title {
+  color: #ffffff;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+  text-shadow:
+    0 0 10px #ffffff,
+    0 0 20px #72a8ff,
+    0 0 35px #72a8ff;
+  animation: christmasGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes christmasGlow {
+  from {
+    text-shadow: 0 0 10px #ffffff, 0 0 20px #72a8ff;
+  }
+  to {
+    text-shadow: 0 0 15px #ffffff, 0 0 35px #72a8ff;
+  }
+}
+
+/* SNOWFALL */
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 10;
+  user-select: none;
+  text-shadow: 0 0 8px #ffffff;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10px) translateX(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: .9;
+  }
+
+  90% {
+    opacity: .8;
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(50px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-title {
+    animation: none;
+  }
+
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+}
 /* MOBILE */
 @media(max-width: 750px) {
   nav {
@@ -351,6 +416,9 @@ footer strong {
 <!-- HOME -->
 <header class="hero" id="home">
   <div class="hero-content">
+    <div class="christmas-title">
+  🎄 HAPPY CHRISTMAS 🎄
+</div>
     <div class="tag">GAMING • COMMUNITY • CONNECTION</div>
 
     <h1>D<span>A</span>RK</h1>
@@ -487,6 +555,7 @@ footer strong {
   <p style="margin-top:12px;">© 2026 DARK Community. All rights reserved.</p>
 </footer>
 
+
 <script>
 // Create floating background particles
 for (let i = 0; i < 35; i++) {
@@ -501,7 +570,24 @@ for (let i = 0; i < 35; i++) {
 
   document.body.appendChild(particle);
 }
+
+// Christmas snowfall
+for (let i = 0; i < 65; i++) {
+  const snowflake = document.createElement("div");
+
+  snowflake.className = "snowflake";
+  snowflake.innerHTML = "❄";
+
+  snowflake.style.left = Math.random() * 100 + "vw";
+  snowflake.style.fontSize = (Math.random() * 12 + 8) + "px";
+  snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+  snowflake.style.animationDuration = (Math.random() * 8 + 7) + "s";
+  snowflake.style.animationDelay = Math.random() * 10 + "s";
+
+  document.body.appendChild(snowflake);
+}
 </script>
 
 </body>
 </html>
+
